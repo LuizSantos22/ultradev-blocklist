@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config>
+    <modules>
+        <UltraDev_Blocklist>
+            <active>true</active>
+            <codePool>community</codePool>
+            <depends>
+                <Mage_Sales/>
+                <Mage_Checkout/>
+                <Mage_Adminhtml/>
+            </depends>
+        </UltraDev_Blocklist>
+    </modules>
+</config>
