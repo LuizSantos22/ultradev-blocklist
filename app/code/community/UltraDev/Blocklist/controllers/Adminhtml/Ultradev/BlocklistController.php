@@ -1,9 +1,9 @@
 <?php
 class UltraDev_Blocklist_Adminhtml_Ultradev_BlocklistController extends Mage_Adminhtml_Controller_Action
 {
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
-        return Mage::getSingleton('admin/session')->isAllowed('customer/ultradev_blocklist');
+        return (bool) Mage::getSingleton('admin/session')->isAllowed('customer/ultradev_blocklist');
     }
 
     protected function _initAction()
