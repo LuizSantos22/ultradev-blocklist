@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<config>
+    <modules>
+        <UltraDev_Blocklist>
+            <version>1.0.0</version>
+        </UltraDev_Blocklist>
+    </modules>
+
+    <global>
+        <models>
+            <ultradev_blocklist>
+                <class>UltraDev_Blocklist_Model</class>
+                <resourceModel>ultradev_blocklist_resource</resourceModel>
+            </ultradev_blocklist>
+            <ultradev_blocklist_resource>
+                <class>UltraDev_Blocklist_Model_Resource</class>
+                <entities>
+                    <entry>
+                        <table>ultradev_blocklist</table>
+                    </entry>
+                </entities>
+            </ultradev_blocklist_resource>
+        </models>
+        <blocks>
+            <ultradev_blocklist>
+                <class>UltraDev_Blocklist_Block</class>
+            </ultradev_blocklist>
+        </blocks>
+        <helpers>
+            <ultradev_blocklist>
+                <class>UltraDev_Blocklist_Helper</class>
+            </ultradev_blocklist>
+        </helpers>
+        <resources>
+            <ultradev_blocklist_setup>
+                <setup>
+                    <module>UltraDev_Blocklist</module>
+                </setup>
+            </ultradev_blocklist_setup>
+        </resources>
+    </global>
+
+    <!-- Checkout da loja: barra nas etapas (CPF aparece) e de novo antes do pagamento -->
+    <frontend>
+        <events>
+            <controller_action_predispatch>
+                <observers>
+                    <ultradev_blocklist_request>
+                        <type>singleton</type>
+                        <class>ultradev_blocklist/observer</class>
+                        <method>checkRequest</method>
+                    </ultradev_blocklist_request>
+                </observers>
+            </controller_action_predispatch>
+            <sales_order_place_before>
+                <observers>
+                    <ultradev_blocklist>
+                        <type>singleton</type>
+                        <class>ultradev_blocklist/observer</class>
+                        <method>blockOrder</method>
+                    </ultradev_blocklist>
+                </observers>
+            </sales_order_place_before>
+        </events>
+    </frontend>
+
+    <admin>
+        <routers>
+            <adminhtml>
+                <args>
+                    <modules>
+                        <ultradev_blocklist after="Mage_Adminhtml">UltraDev_Blocklist_Adminhtml</ultradev_blocklist>
+                    </modules>
+                </args>
+            </adminhtml>
+        </routers>
+    </admin>
+
+    <default>
+        <ultradev_blocklist>
+            <general>
+                <enabled>1</enabled>
+                <log>1</log>
+                <extra_actions></extra_actions>
+                <message>Não foi possível finalizar o pedido com os dados informados. Tente outro meio de pagamento ou fale com o nosso suporte.</message>
+            </general>
+        </ultradev_blocklist>
+    </default>
+</config>
