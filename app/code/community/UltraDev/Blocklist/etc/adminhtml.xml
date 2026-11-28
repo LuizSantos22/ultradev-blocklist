@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<config>
+    <menu>
+        <customer>
+            <children>
+                <ultradev_blocklist translate="title" module="ultradev_blocklist">
+                    <title>Bloqueio de Clientes</title>
+                    <action>adminhtml/ultradev_blocklist</action>
+                    <sort_order>95</sort_order>
+                </ultradev_blocklist>
+            </children>
+        </customer>
+    </menu>
+    <acl>
+        <resources>
+            <admin>
+                <children>
+                    <customer>
+                        <children>
+                            <ultradev_blocklist translate="title" module="ultradev_blocklist">
+                                <title>Bloqueio de Clientes</title>
+                                <sort_order>95</sort_order>
+                            </ultradev_blocklist>
+                        </children>
+                    </customer>
+                    <system>
+                        <children>
+                            <config>
+                                <children>
+                                    <ultradev_blocklist translate="title" module="ultradev_blocklist">
+                                        <title>UltraDev Bloqueio de Clientes</title>
+                                    </ultradev_blocklist>
+                                </children>
+                            </config>
+                        </children>
+                    </system>
+                </children>
+            </admin>
+        </resources>
+    </acl>
+</config>
