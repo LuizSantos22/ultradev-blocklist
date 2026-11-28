@@ -3,7 +3,6 @@ class UltraDev_Blocklist_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const TYPE_DOC   = 'doc';
     public const TYPE_EMAIL = 'email';
-    public const TYPE_IP    = 'ip';
 
     public const XML_PATH_ENABLED       = 'ultradev_blocklist/general/enabled';
     public const XML_PATH_LOG           = 'ultradev_blocklist/general/log';
@@ -70,7 +69,6 @@ class UltraDev_Blocklist_Helper_Data extends Mage_Core_Helper_Abstract
         return [
             self::TYPE_DOC   => 'CPF / CNPJ',
             self::TYPE_EMAIL => 'E-mail',
-            self::TYPE_IP    => 'IP',
         ];
     }
 
@@ -94,8 +92,6 @@ class UltraDev_Blocklist_Helper_Data extends Mage_Core_Helper_Abstract
                 return in_array(strlen($normalized), [11, 14], true);
             case self::TYPE_EMAIL:
                 return (bool) filter_var($normalized, FILTER_VALIDATE_EMAIL);
-            case self::TYPE_IP:
-                return (bool) filter_var($normalized, FILTER_VALIDATE_IP);
         }
         return false;
     }
@@ -123,11 +119,13 @@ class UltraDev_Blocklist_Helper_Data extends Mage_Core_Helper_Abstract
                 return isset($parts[1])
                     ? substr($parts[0], 0, 2) . '***@' . $parts[1]
                     : '***';
-            default:
-                return (string) preg_replace('/[^.:]+$/', '*', $normalized);
         }
+        return '***';
     }
 
+    /**
+     * Só para o log. O IP NÃO é usado para bloquear ninguém.
+     */
     public function getRemoteIp(): string
     {
         return (string) Mage::helper('core/http')->getRemoteAddr();
@@ -158,15 +156,13 @@ class UltraDev_Blocklist_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Normaliza, valida e remove repetidos. O IP de quem está fazendo a requisição entra sempre.
+     * Normaliza, valida e remove repetidos.
      *
      * @param array<int,array{0:string,1:mixed}> $raw
      * @return array<int,array{0:string,1:string}> lista de [tipo, valor normalizado]
      */
     public function buildPairs(array $raw): array
     {
-        $raw[] = [self::TYPE_IP, $this->getRemoteIp()];
-
         $pairs = [];
         foreach ($raw as [$type, $value]) {
             $normalized = $this->normalize($type, $value);
