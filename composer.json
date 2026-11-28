@@ -1,6 +1,6 @@
 {
     "name": "ultradev/blocklist-openmage",
-    "description": "Bloqueio silencioso de CPF/CNPJ, e-mail e IP no checkout do OpenMage 20.x (antes do pagamento ser processado)",
+    "description": "Bloqueio silencioso de CPF/CNPJ e e-mail no checkout do OpenMage 20.x (antes do pagamento ser processado)",
     "type": "magento-module",
     "version": "1.0.0",
     "license": "MIT",
